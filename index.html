@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>STARDUST · Texas Hold'em at the Edge of the Void</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cinzel+Decorative:wght@700;900&family=Outfit:wght@200;300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ===== Atmosphere layers ===== -->
+<div id="starfield" aria-hidden="true"></div>
+<div id="nebula" aria-hidden="true"></div>
+<div id="grain" aria-hidden="true"></div>
+<div id="vignette" aria-hidden="true"></div>
+<div id="fx-layer" aria-hidden="true"></div>
+
+<!-- ===== Start / Setup screen ===== -->
+<div id="start-screen" class="overlay">
+  <div class="start-card">
+    <div class="brand">
+      <div class="brand-mark">✦</div>
+      <h1 class="title">STARDUST</h1>
+      <p class="subtitle">Texas&nbsp;Hold'em at the Edge of the Void</p>
+    </div>
+
+    <div class="setup">
+      <div class="field">
+        <label>Your Name</label>
+        <input id="name-input" type="text" maxlength="14" placeholder="Traveller" value="Traveller" />
+      </div>
+
+      <div class="field">
+        <label>Opponents at the Table</label>
+        <div id="opp-select" class="seg">
+          <button data-val="2">2</button>
+          <button data-val="3" class="active">3</button>
+          <button data-val="4">4</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Starting Stakes</label>
+        <div id="stake-select" class="seg">
+          <button data-chips="1000" data-bb="20">Casual · 1,000</button>
+          <button data-chips="2000" data-bb="20" class="active">Standard · 2,000</button>
+          <button data-chips="5000" data-bb="50">High Roller · 5,000</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Choose Your Astral Power <span class="hint">— one use per game</span></label>
+        <div id="ability-select" class="ability-cards"></div>
+      </div>
+    </div>
+
+    <div class="start-actions">
+      <label class="sound-toggle"><input type="checkbox" id="sound-check" checked /> <span>Sound</span></label>
+      <button id="start-btn" class="btn-primary">Enter the Table</button>
+    </div>
+
+    <p class="opponents-preview" id="opponents-preview"></p>
+  </div>
+  <div class="credit">A complete 3D Texas Hold'em · play vs. celestial AI</div>
+</div>
+
+<!-- ===== Game ===== -->
+<div id="game" class="hidden">
+
+  <header id="hud">
+    <div class="hud-left">
+      <div class="hud-chip" id="hud-street"><span class="k">Street</span><span class="v">—</span></div>
+      <div class="hud-chip" id="hud-hand"><span class="k">Hand</span><span class="v">1</span></div>
+    </div>
+    <div class="hud-center">
+      <div class="hud-blinds" id="hud-blinds">Blinds 10 / 20</div>
+    </div>
+    <div class="hud-right">
+      <button class="icon-btn" id="btn-sound" title="Toggle sound">♪</button>
+      <button class="icon-btn" id="btn-menu" title="Menu">⚙</button>
+    </div>
+  </header>
+
+  <div id="scene">
+    <div id="table-wrap">
+      <div id="felt">
+        <div id="felt-rim"></div>
+        <div id="table-logo"><span>✦</span><em>STARDUST</em></div>
+        <div id="community"></div>
+        <div id="pot-display">
+          <div class="pot-chips" id="pot-chips"></div>
+          <div class="pot-amount" id="pot-amount">0</div>
+        </div>
+      </div>
+    </div>
+    <div id="seats"></div>
+  </div>
+
+  <div id="log-panel">
+    <div class="log-title">Table Log</div>
+    <div id="log"></div>
+  </div>
+
+  <div id="action-bar">
+    <div id="action-message">Welcome to the void.</div>
+    <div id="action-controls">
+      <div id="bet-shaper" class="hidden">
+        <div class="bet-row">
+          <span class="bet-label">Raise to</span>
+          <span class="bet-amount" id="bet-amount">0</span>
+        </div>
+        <input type="range" id="bet-slider" min="0" max="100" value="0" />
+        <div class="bet-quick" id="bet-quick"></div>
+      </div>
+      <div class="action-buttons">
+        <button class="abtn fold" id="btn-fold">Fold</button>
+        <button class="abtn check" id="btn-check">Check</button>
+        <button class="abtn raise" id="btn-raise">Raise</button>
+        <button class="abtn ability" id="btn-ability"><span class="ab-glyph">✦</span><span class="ab-text">Power</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Showdown / round summary ===== -->
+<div id="summary" class="overlay hidden">
+  <div class="summary-card">
+    <h2 id="summary-title">Showdown</h2>
+    <div id="summary-board" class="summary-board"></div>
+    <div id="summary-hands"></div>
+    <button id="summary-next" class="btn-primary">Next Hand</button>
+  </div>
+</div>
+
+<!-- ===== Game over ===== -->
+<div id="gameover" class="overlay hidden">
+  <div class="start-card gameover-card">
+    <div class="brand">
+      <div class="brand-mark" id="gameover-mark">★</div>
+      <h1 class="title" id="gameover-title">Victory</h1>
+      <p class="subtitle" id="gameover-sub"></p>
+    </div>
+    <button id="gameover-btn" class="btn-primary">New Game</button>
+  </div>
+</div>
+
+<!-- ===== Menu ===== -->
+<div id="menu-modal" class="overlay hidden">
+  <div class="menu-card">
+    <h2>Paused</h2>
+    <div class="menu-buttons">
+      <button id="menu-resume" class="btn-primary">Resume</button>
+      <button id="menu-sound" class="btn-secondary">Sound: On</button>
+      <button id="menu-quit" class="btn-secondary">Quit to Menu</button>
+    </div>
+    <div id="menu-rules" class="rules"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<!-- ===== Scripts (classic, load order matters) ===== -->
+<script src="js/deck.js"></script>
+<script src="js/evaluator.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/abilities.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/game.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

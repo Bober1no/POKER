@@ -1,0 +1,9 @@
+# QA / scratch artifacts
+.preview*.png
+.shot_*.png
+.diag_*.png
+.gameover.png
+*.log
+
+# dependencies (none required to run, but ignore if added)
+node_modules/
